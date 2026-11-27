@@ -1,0 +1,26 @@
+[Unit]
+Description=AgroCaixa
+After=network.target
+
+[Service]
+Type=simple
+User=agrocaixa
+Group=agrocaixa
+WorkingDirectory=/opt/agrocaixa
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+Environment=AGROCAIXA_DB=/opt/agrocaixa/data/agrocaixa.db
+Environment=AGROCAIXA_BASE_URL=https://agrocaixa.seudominio.com
+Environment=AGROCAIXA_SOCIAL_DEMO=0
+ExecStart=/usr/bin/node /opt/agrocaixa/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/agrocaixa/data
+
+[Install]
+WantedBy=multi-user.target

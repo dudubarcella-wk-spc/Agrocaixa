@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroCaixa · Gestão Financeira da Fazenda</title>
+<meta name="description" content="Controle financeiro completo da fazenda: lavoura, bovinos, ovinos, máquinas, combustível, despesas e boletos em um só lugar.">
+<meta name="theme-color" content="#123524">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23123524'/%3E%3Cpath d='M16 25v-8' stroke='%23c8e79b' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M16 17c0-4 3-7 8-7 0 5-3 8-8 8Z' fill='%23c8e79b'/%3E%3Cpath d='M16 20c0-3.4-2.6-6-6.8-6 0 4.2 2.6 6.8 6.8 6.8Z' fill='%238fce7a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ================= ÍCONES ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.4 12 3l9 7.4"/><path d="M5.5 9.3V21h13V9.3"/><path d="M9.5 21v-6h5v6"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8.5"/><path d="M12 13.5c0-4.2 3.1-7 8.2-7 0 5-3.1 8-8.2 8Z"/><path d="M12 17.5c0-3.6-2.7-6.2-7.2-6.2 0 4.4 2.7 7 7.2 7Z"/></symbol>
+    <symbol id="i-cow" viewBox="0 0 24 24"><path d="M7.2 5.6C7 4 8 3 9.4 3c1 0 1.8.5 2.3 1.3"/><path d="M16.8 5.6C17 4 16 3 14.6 3c-1 0-1.8.5-2.3 1.3"/><path d="M5 7c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v6.2c0 4.5-3.1 7.8-7 7.8s-7-3.3-7-7.8Z"/><path d="M9.6 12.5h4.8v3a2.4 2.4 0 0 1-4.8 0Z"/><path d="M8.6 9h.01M15.4 9h.01"/></symbol>
+    <symbol id="i-sheep" viewBox="0 0 24 24"><path d="M7.7 4.9A3 3 0 0 1 12.3 4a3 3 0 0 1 4.6 1 3 3 0 0 1 1.2 5.3 3.5 3.5 0 0 1-1.6 5.9H8.8a3.5 3.5 0 0 1-1.8-6.4 3 3 0 0 1 .7-4.9Z"/><path d="M15.8 13.3H19a1.6 1.6 0 0 1 0 3.2h-3.2"/><path d="M17.6 13.5v1.2"/><path d="M9 7.2h.01M13.5 6.6h.01"/><path d="M10.5 17.2v2.3M14.5 17.2v2.3"/></symbol>
+    <symbol id="i-tractor" viewBox="0 0 24 24"><circle cx="7.2" cy="16.8" r="3.7"/><circle cx="18" cy="17.8" r="2.5"/><path d="M10.9 16.8V8.2h4.5l2.4 9.6"/><path d="M10.9 11.8H6L3.4 16.8"/><path d="M12.2 8.2V5.4h3.2"/><path d="M10.9 16.8h4.6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M20.7 6.3a5.2 5.2 0 0 1-6.8 6.8L6.4 20.6a2.4 2.4 0 0 1-3.4-3.4l7.5-7.5a5.2 5.2 0 0 1 6.8-6.8l-3.4 3.4 2.6 2.6 3.4-3.4a5.2 5.2 0 0 1 .8.8Z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V6a2 2 0 0 0-2-2H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H18a2 2 0 0 0 2-2v-2"/><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4"/><path d="M21 9h-5a3 3 0 0 0 0 6h5Z"/><path d="M16.2 12h.01"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 21V4.2c0-.7.8-1.1 1.4-.7L8.5 5l2.1-1.6a1 1 0 0 1 1.2 0L14 5l2.1-1.6a1 1 0 0 1 1.2 0L19.5 5l1.1-.8c.6-.4 1.4 0 1.4.7V21l-2.5-1.6-2.5 1.6-2.5-1.6L12 21l-2.5-1.6L7 21l-2-1.6Z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4.5L20 8.5a2.1 2.1 0 0 0-3-3L5.5 17Z"/><path d="M14.5 6.5 17.5 9.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.7S5.5 9.4 5.5 14a6.5 6.5 0 0 0 13 0c0-4.6-6.5-11.3-6.5-11.3Z"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><rect x="4" y="4" width="9" height="16" rx="2"/><path d="M6.5 7.5h4V11h-4Z"/><path d="M13 9h2.5l3.5 3.5V17a2 2 0 0 1-4 0v-2h-2"/><path d="M6 20h5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v3M8 21h8M6 6h12"/><path d="m5 6 3 7H2l3-7M19 6l3 7h-6l3-7"/><path d="M12 6v15"/><path d="M9 21h6"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="m3 16 6-6 4 4 8-8"/><path d="M15 6h6v6"/></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="m3 8 6 6 4-4 8 8"/><path d="M15 18h6v-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-banknote" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5h.01M18 14.5h.01"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="m12 14 3.5-4.5"/><circle cx="12" cy="15" r="1.7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c0-9 6-15 16-15 0 10-6 15-16 15Z"/><path d="M9 20c1-6 4.5-9.5 9-11"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-boxes" viewBox="0 0 24 24"><path d="m3 8 5-3 5 3v7l-5 3-5-3Z"/><path d="m13 9 4-2.5 4 2.5v6l-4 2.5-4-2.5"/><path d="M8 11v7m8-5v6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.8M18 14a5.7 5.7 0 0 1 3.5 5.3"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3"/><path d="M3 12v5c0 1.7 2.7 3 6 3 1 0 2-.1 2.8-.4"/><ellipse cx="16" cy="15" rx="5" ry="2.6"/><path d="M11 15v4c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V8"/><path d="M12 8c0-3 1.5-5 4-6 1 3 0 5.5-4 6ZM12 8c0-3-1.5-5-4-6-1 3 0 5.5 4 6Z"/><path d="M12 13c0-2.7 1.4-4.4 3.6-5.3.9 2.7 0 4.9-3.6 5.3ZM12 13c0-2.7-1.4-4.4-3.6-5.3-.9 2.7 0 4.9 3.6 5.3Z"/><path d="M12 18c0-2.4 1.2-3.9 3.2-4.7.8 2.4 0 4.3-3.2 4.7ZM12 18c0-2.4-1.2-3.9-3.2-4.7-.8 2.4 0 4.3 3.2 4.7Z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21s8-3.5 8-9V5.5L12 3 4 5.5V12c0 5.5 8 9 8 9Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 5H19v5.5"/><path d="M19 5 11 13"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20H5.5A1.5 1.5 0 0 1 4 18.5V7.5A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9Z"/><path d="M13 3v6h6M8.5 14h7M8.5 17h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.2a3.8 3.8 0 0 0 .3-7.6A5.6 5.6 0 0 0 6.6 9.7 4.5 4.5 0 0 0 7 18.5Z"/></symbol>
+    <symbol id="i-cloud-sun" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.6"/><path d="M8 2.4v1.4M3.4 7H2M4.7 3.7 3.8 2.8M4.7 10.3l-.9.9"/><path d="M9.5 19h8.7a3.3 3.3 0 0 0 .2-6.6A5 5 0 0 0 9 11.2 4 4 0 0 0 9.5 19Z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15.5h10a3.5 3.5 0 0 0 .3-7A5.2 5.2 0 0 0 6.7 7.1 4.2 4.2 0 0 0 7 15.5Z"/><path d="m8.5 18-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24"><path d="M7 14.5h10a3.5 3.5 0 0 0 .3-7A5.2 5.2 0 0 0 6.7 6.1 4.2 4.2 0 0 0 7 14.5Z"/><path d="m12.5 15-2 4h3l-1.5 3"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2M4.6 10.6l3-.6-.6-3M19.4 13.4l-3 .6.6 3M4.6 13.4l3 .6-.6 3M19.4 10.6l-3-.6.6-3"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 24 24"><path d="M6 9.5h10.5a3.2 3.2 0 0 0 .2-6.4A4.8 4.8 0 0 0 7.3 4.6 3.9 3.9 0 0 0 6 9.5Z"/><path d="M3.5 13h17M5.5 16.5h13M8 20h8"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8.5h11.5a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17.5h8"/></symbol>
+    <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 9V6.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4.5V11h-6.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14v2.5"/></symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 4.5H5.5A1.5 1.5 0 0 0 4 6v12a1.5 1.5 0 0 0 1.5 1.5H9"/><path d="M15 8l4 4-4 4M19 12H9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/><path d="M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.8 12a9.2 9.2 0 0 1 12.4 0M9.2 15.5a4.4 4.4 0 0 1 5.6 0"/><path d="M12 19h.01"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M2.5 8.5a14 14 0 0 1 5-2.9M12.8 5.1a14 14 0 0 1 8.7 3.4"/><path d="M5.8 12a9.2 9.2 0 0 1 3-1.8M15.6 10.5a9.2 9.2 0 0 1 2.6 1.5"/><path d="M9.2 15.5a4.4 4.4 0 0 1 5.6 0"/><path d="M12 19h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M14.5 8.5l2 2"/></symbol>
+    <symbol id="i-google" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.6 12.23c0-.71-.06-1.4-.18-2.06H12v3.9h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.36ZM12 22c2.7 0 4.96-.9 6.61-2.41l-3.23-2.5c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.1v2.58A10 10 0 0 0 12 22ZM6.41 13.93a6 6 0 0 1 0-3.86V7.49H3.1a10 10 0 0 0 0 9.02l3.31-2.58ZM12 5.95c1.47 0 2.79.51 3.83 1.5l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.9 5.49l3.31 2.58C7.2 7.71 9.4 5.95 12 5.95Z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.05 12.54c.02 2.1 1.84 2.8 1.86 2.81-.02.06-.29 1-1.02 1.98-.62.91-1.26 1.82-2.27 1.84-1 .02-1.32-.6-2.46-.6s-1.5.58-2.46.62c-1 .04-1.75-1-2.38-1.9-1.3-1.87-2.3-5.28-.96-7.58a3.7 3.7 0 0 1 3.17-1.93c1 0 1.92.68 2.52.68.59 0 1.7-.84 2.86-.72.49.02 1.86.2 2.74 1.48-.07.05-1.64.96-1.62 2.86ZM15.2 6.2a3.6 3.6 0 0 0 .82-2.62 3.6 3.6 0 0 0-2.4 1.25 3.4 3.4 0 0 0-.86 2.53 3 3 0 0 0 2.44-1.16Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M10.6 6a10.4 10.4 0 0 1 1.4-.1c6 0 9.5 6.1 9.5 6.1a17 17 0 0 1-3.4 4.1M6.3 7.2A17 17 0 0 0 2.5 12S6 18.1 12 18.1a10 10 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="ic"><use href="#i-sprout"></use></svg></div>
+      <div class="brand-text">
+        <strong>AgroCaixa</strong>
+        <span>Gestão da fazenda <b class="brand-version">v2.0</b></span>
+      </div>
+    </div>
+
+    <button class="farm-chip" data-action="open-settings" title="Editar dados da fazenda">
+      <span class="farm-avatar" id="farmAvatar">SL</span>
+      <span class="farm-info">
+        <strong id="farmName">Minha Fazenda</strong>
+        <span id="farmCity">Configurar fazenda</span>
+      </span>
+      <svg class="ic farm-chip-ic"><use href="#i-settings"></use></svg>
+    </button>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <div class="nav-group">
+        <span class="nav-label">Painel</span>
+        <a class="nav-item" href="#/inicio" data-route="inicio">
+          <svg class="ic"><use href="#i-home"></use></svg><span>Visão geral</span>
+        </a>
+        <a class="nav-item" href="#/relatorios" data-route="relatorios">
+          <svg class="ic"><use href="#i-file"></use></svg><span>Relatórios</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">Produção</span>
+        <a class="nav-item" href="#/lavoura" data-route="lavoura">
+          <svg class="ic"><use href="#i-sprout"></use></svg><span>Lavoura</span>
+        </a>
+        <a class="nav-item" href="#/safras" data-route="safras">
+          <svg class="ic"><use href="#i-wheat"></use></svg><span>Safras</span>
+        </a>
+        <a class="nav-item" href="#/bovinos" data-route="bovinos">
+          <svg class="ic"><use href="#i-cow"></use></svg><span>Bovinos</span>
+        </a>
+        <a class="nav-item" href="#/ovinos" data-route="ovinos">
+          <svg class="ic"><use href="#i-sheep"></use></svg><span>Ovinos</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">Operação</span>
+        <a class="nav-item" href="#/maquinas" data-route="maquinas">
+          <svg class="ic"><use href="#i-tractor"></use></svg><span>Máquinas</span>
+        </a>
+        <a class="nav-item" href="#/manutencao" data-route="manutencao">
+          <svg class="ic"><use href="#i-wrench"></use></svg><span>Manutenção preventiva</span>
+        </a>
+        <a class="nav-item" href="#/ambiental" data-route="ambiental">
+          <svg class="ic"><use href="#i-leaf"></use></svg><span>Ambiental / CAR</span>
+        </a>
+        <a class="nav-item" href="#/checklists" data-route="checklists">
+          <svg class="ic"><use href="#i-check"></use></svg><span>Checklists</span>
+        </a>
+        <a class="nav-item" href="#/estoque" data-route="estoque">
+          <svg class="ic"><use href="#i-boxes"></use></svg><span>Estoque de insumos</span>
+        </a>
+      </div>
+      <div class="nav-group" data-permission="backup.read">
+        <span class="nav-label">Acesso</span>
+        <a class="nav-item" href="#/usuarios" data-route="usuarios" data-permission="admin" hidden>
+          <svg class="ic"><use href="#i-users"></use></svg><span>Usuários e permissões</span>
+        </a>
+        <a class="nav-item" href="#/auditoria" data-route="auditoria" data-permission="audit.read" hidden>
+          <svg class="ic"><use href="#i-clock"></use></svg><span>Trilha de auditoria</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">Financeiro</span>
+        <a class="nav-item" href="#/despesas" data-route="despesas">
+          <svg class="ic"><use href="#i-wallet"></use></svg><span>Despesas</span>
+        </a>
+        <a class="nav-item" href="#/boletos" data-route="boletos">
+          <svg class="ic"><use href="#i-receipt"></use></svg><span>Boletos</span>
+          <span class="nav-badge" id="boletosBadge" hidden>0</span>
+        </a>
+        <a class="nav-item" href="#/fluxo-caixa" data-route="fluxo-caixa">
+          <svg class="ic"><use href="#i-banknote"></use></svg><span>Fluxo de caixa</span>
+        </a>
+        <a class="nav-item" href="#/contratos" data-route="contratos">
+          <svg class="ic"><use href="#i-box"></use></svg><span>Comercialização</span>
+        </a>
+        <a class="nav-item" href="#/nfce" data-route="nfce">
+          <svg class="ic"><use href="#i-shield"></use></svg><span>NFC-e / SEFAZ</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-note" id="syncNote">
+        <svg class="ic"><use href="#i-wifi-off"></use></svg>
+        <span>Modo local · dados neste navegador.</span>
+      </div>
+      <div class="side-actions">
+        <button class="side-btn" data-action="export" title="Baixar backup dos dados">
+          <svg class="ic"><use href="#i-download"></use></svg> Backup
+        </button>
+        <button class="side-btn" data-action="import" title="Restaurar backup">
+          <svg class="ic"><use href="#i-upload"></use></svg> Restaurar
+        </button>
+        <button class="side-btn" id="logoutBtn" data-action="logout" title="Sair da conta" hidden>
+          <svg class="ic"><use href="#i-log-out"></use></svg> Sair
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ================= CONTEÚDO ================= -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu">
+          <svg class="ic"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="crumb">
+          <span>AgroCaixa</span>
+          <svg class="ic"><use href="#i-chevron-right"></use></svg>
+          <strong id="pageTitle">Visão geral</strong>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="date-chip">
+          <svg class="ic"><use href="#i-calendar"></use></svg>
+          <span id="todayLabel">—</span>
+        </span>
+        <span class="user-chip" id="userChip" hidden title="Produtor conectado">
+          <span class="user-avatar" id="userAvatar">—</span>
+          <span class="user-name" id="userName">—</span>
+        </span>
+        <div class="quick-wrap">
+          <button class="btn btn-primary" id="quickAddBtn" aria-haspopup="true" aria-expanded="false">
+            <svg class="ic"><use href="#i-plus"></use></svg> Adicionar
+          </button>
+          <div class="quick-menu" id="quickMenu" hidden>
+            <span class="quick-title">Novo cadastro</span>
+            <button data-action="new-talhao"><svg class="ic"><use href="#i-sprout"></use></svg> Talhão de lavoura</button>
+            <button data-action="new-bovino"><svg class="ic"><use href="#i-cow"></use></svg> Lote de bovinos</button>
+            <button data-action="new-ovino"><svg class="ic"><use href="#i-sheep"></use></svg> Lote de ovinos</button>
+            <button data-action="new-maquina"><svg class="ic"><use href="#i-tractor"></use></svg> Máquina</button>
+            <button data-action="new-abastecimento"><svg class="ic"><use href="#i-fuel"></use></svg> Abastecimento</button>
+            <button data-action="new-manutencao"><svg class="ic"><use href="#i-wrench"></use></svg> Ordem de serviço</button>
+            <div class="quick-sep"></div>
+            <button data-action="new-despesa"><svg class="ic"><use href="#i-wallet"></use></svg> Despesa</button>
+            <button data-action="new-boleto"><svg class="ic"><use href="#i-receipt"></use></svg> Boleto</button>
+            <button data-action="new-lancamento"><svg class="ic"><use href="#i-banknote"></use></svg> Lançamento de caixa</button>
+            <button data-action="new-contrato"><svg class="ic"><use href="#i-box"></use></svg> Contrato a termo</button>
+            <button data-action="new-insumo" data-permission="state.write"><svg class="ic"><use href="#i-boxes"></use></svg> Insumo</button>
+            <button data-action="new-checklist"><svg class="ic"><use href="#i-check"></use></svg> Checklist</button>
+          </div>
+        </div>
+        <button class="icon-btn" data-action="open-settings" aria-label="Configurações">
+          <svg class="ic"><use href="#i-settings"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+
+    <footer class="app-footer">
+      <span>AgroCaixa · gestão feita para o dia a dia no campo</span>
+      <span id="lastSaved">—</span>
+    </footer>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div id="modalRoot"></div>
+<div id="authRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/views-core.js"></script>
+<script src="js/views-dashboard.js"></script>
+<script src="js/views-lavoura.js"></script>
+<script src="js/views-safras.js"></script>
+<script src="js/views-rebanho.js"></script>
+<script src="js/views-maquinas.js"></script>
+<script src="js/views-manutencao.js"></script>
+<script src="js/views-integracoes.js"></script>
+<script src="js/views-nfce.js"></script>
+<script src="js/views-financeiro.js"></script>
+<script src="js/views-estoque.js"></script>
+<script src="js/views-gestao.js"></script>
+<script src="js/views-admin.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

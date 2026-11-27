@@ -1,0 +1,13 @@
+{
+  "name": "agrocaixa",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Gestão financeira da fazenda com SQLite, login e integrações",
+  "scripts": {
+    "start": "node server.js",
+    "reset-password": "node server.js --reset-password"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

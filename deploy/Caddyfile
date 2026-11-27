@@ -1,0 +1,21 @@
+# Substitua agrocaixa.seudominio.com pelo seu domínio.
+# O Caddy obtém e renova o certificado Let's Encrypt automaticamente.
+
+agrocaixa.seudominio.com {
+  encode zstd gzip
+
+  # O Node continua escutando só em 127.0.0.1:3000.
+  # O X-Forwarded-For é enviado pelo Caddy e usado para não confundir
+  # visitantes remotos com acessos feitos na própria máquina.
+  reverse_proxy 127.0.0.1:3000 {
+    header_up X-Forwarded-Proto https
+    header_up X-Forwarded-Host {host}
+  }
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options nosniff
+    Referrer-Policy strict-origin-when-cross-origin
+    -X-Powered-By
+  }
+}

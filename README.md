@@ -2,6 +2,14 @@
 
 Aplicativo em português para controlar a fazenda: lavoura, safras, bovinos, ovinos, máquinas, combustível, **manutenção preventiva**, despesas e boletos, além de **contratos de comercialização, painel ambiental/CAR, relatórios gerenciais e checklists de boas práticas**. Interface em HTML, CSS e JavaScript puro, com **banco SQLite e login** quando executado pelo servidor local incluso.
 
+## Links do projeto
+
+- **Código-fonte:** [github.com/dudubarcella-wk-spc/Agrocaixa](https://github.com/dudubarcella-wk-spc/Agrocaixa)
+- **Prévia online (GitHub Pages, somente interface):** [dudubarcella-wk-spc.github.io/Agrocaixa](https://dudubarcella-wk-spc.github.io/Agrocaixa/)
+- **Servidor local:** `http://127.0.0.1:3000`
+
+> A prévia do GitHub Pages mostra a interface em modo local (`localStorage`). Login, SQLite e integrações exigem o servidor Node ou a VPS em [`deploy/`](deploy/).
+
 ## Dois modos de uso
 
 ### 1) Modo local (sem servidor)
